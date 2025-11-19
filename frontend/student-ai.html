@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI学习助手 - 学生端</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .feature-btn:hover {
+            background: linear-gradient(45deg, #2980b9, #1f639a);
+            transform: translateY(-2px);
+        }
+
+        .ai-chat-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .chat-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            flex-grow: 1;
+        }
+
+        .close-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e0e6ed;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .user-message {
+            background: #3498db;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .ai-message {
+            background: white;
+            border: 1px solid #e0e6ed;
+            color: #2c3e50;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+        }
+
+        .send-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #229954, #27ae60);
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .error {
+            background: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .chat-input {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="status-indicator" id="statusIndicator">AI服务连接中...</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI学习助手</h1>
+            <p>智能化学习体验，让学习更高效、更有趣</p>
+        </div>
+
+        <!-- 功能卡片网格 -->
+        <div class="features-grid" id="featuresGrid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">智能问答助手</div>
+                <div class="feature-desc">针对课程内容的专业答疑，支持各学科问题解答，让学习疑问得到及时解决</div>
+                <button class="feature-btn" onclick="showAIChat()">开始提问</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <div class="feature-title">作业辅导助手</div>
+                <div class="feature-desc">提供解题思路和学习指导，培养独立思考能力，不直接给答案</div>
+                <button class="feature-btn" onclick="showAssignmentHelp()">获得辅导</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">学习计划生成</div>
+                <div class="feature-desc">根据个人情况定制专属学习计划和目标，提升学习效率</div>
+                <button class="feature-btn" onclick="showStudyPlan()">制定计划</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">知识点总结</div>
+                <div class="feature-desc">自动提炼课程重点内容，帮助快速复习和掌握核心知识</div>
+                <button class="feature-btn" onclick="showKnowledgeSummary()">生成总结</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <div class="feature-title">学习建议</div>
+                <div class="feature-desc">基于学习表现分析，给出个性化改进建议和学习方法指导</div>
+                <button class="feature-btn" onclick="showLearningAdvice()">获取建议</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">错题分析</div>
+                <div class="feature-desc">深度分析错误原因，提供针对性改进方案，避免重复犯错</div>
+                <button class="feature-btn" onclick="showErrorAnalysis()">分析错题</button>
+            </div>
+        </div>
+
+        <!-- AI聊天界面 -->
+        <div class="ai-chat-container" id="aiChatContainer">
+            <div class="chat-header">
+                <div class="chat-title">💬 AI智能问答</div>
+                <button class="close-btn" onclick="closeForms()">关闭</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    👋 你好！我是你的AI学习助手，有什么学习问题可以随时问我哦！
+                </div>
+            </div>
+            <div class="input-group">
+                <input type="text" class="chat-input" id="chatInput" placeholder="请输入你的问题..." onkeypress="handleChatKeypress(event)">
+                <button class="send-btn" onclick="sendChatMessage()">发送</button>
+            </div>
+        </div>
+
+        <!-- 作业辅导表单 -->
+        <div class="form-container" id="assignmentForm">
+            <div class="chat-header">
+                <div class="chat-title">📚 作业辅导助手</div>
+                <button class="close-btn" onclick="closeForms()">关闭</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">作业内容：</label>
+                <textarea class="form-textarea" id="assignmentContent" placeholder="请粘贴或描述你的作业题目..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">你的问题：</label>
+                <textarea class="form-textarea" id="studentQuestion" placeholder="你在这道题上遇到了什么困难？"></textarea>
+            </div>
+            <button class="submit-btn" onclick="getAssignmentHelp()">
+                <div class="loading" id="assignmentLoading">
+                    <div class="spinner"></div>
+                    AI正在分析中...
+                </div>
+                <span id="assignmentBtnText">获取学习指导</span>
+            </button>
+            <div class="result-container" id="assignmentResult" style="display: none;"></div>
+        </div>
+
+        <!-- 学习计划表单 -->
+        <div class="form-container" id="studyPlanForm">
+            <div class="chat-header">
+                <div class="chat-title">📅 个性化学习计划</div>
+                <button class="close-btn" onclick="closeForms()">关闭</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">学习水平：</label>
+                <select class="form-select" id="studentLevel">
+                    <option value="初学者">初学者</option>
+                    <option value="有一定基础">有一定基础</option>
+                    <option value="中等水平">中等水平</option>
+                    <option value="较好水平">较好水平</option>
+                    <option value="优秀水平">优秀水平</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">学习目标：</label>
+                <textarea class="form-textarea" id="learningGoals" placeholder="请描述你的学习目标和希望达到的水平..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">可用时间：</label>
+                <input type="text" class="form-input" id="availableTime" placeholder="例如：每天2小时，周末4小时">
+            </div>
+            <button class="submit-btn" onclick="generateStudyPlan()">
+                <div class="loading" id="planLoading">
+                    <div class="spinner"></div>
+                    AI正在制定计划...
+                </div>
+                <span id="planBtnText">生成学习计划</span>
+            </button>
+            <div class="result-container" id="planResult" style="display: none;"></div>
+        </div>
+
+        <!-- 知识总结表单 -->
+        <div class="form-container" id="summaryForm">
+            <div class="chat-header">
+                <div class="chat-title">📝 知识点总结</div>
+                <button class="close-btn" onclick="closeForms()">关闭</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">章节标题：</label>
+                <input type="text" class="form-input" id="chapterTitle" placeholder="请输入要总结的章节标题...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">课程内容：</label>
+                <textarea class="form-textarea" id="courseContent" placeholder="请粘贴或描述要总结的课程内容..." style="min-height: 200px;"></textarea>
+            </div>
+            <button class="submit-btn" onclick="generateSummary()">
+                <div class="loading" id="summaryLoading">
+                    <div class="spinner"></div>
+                    AI正在总结中...
+                </div>
+                <span id="summaryBtnText">生成知识总结</span>
+            </button>
+            <div class="result-container" id="summaryResult" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 后端API基础URL
+        const API_BASE_URL = 'http://localhost:8080/api/ai';
+
+        // 页面加载时检查AI服务状态
+        window.onload = function() {
+            checkAIStatus();
+        };
+
+        // 检查AI服务状态
+        async function checkAIStatus() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/status`);
+                const result = await response.json();
+                
+                const indicator = document.getElementById('statusIndicator');
+                if (result.success) {
+                    indicator.textContent = '🟢 AI服务正常';
+                    indicator.classList.remove('error');
+                } else {
+                    indicator.textContent = '🔴 AI服务异常';
+                    indicator.classList.add('error');
+                }
+            } catch (error) {
+                const indicator = document.getElementById('statusIndicator');
+                indicator.textContent = '🔴 连接失败';
+                indicator.classList.add('error');
+                console.error('AI状态检查失败:', error);
+            }
+        }
+
+        // 显示AI聊天界面
+        function showAIChat() {
+            closeForms();
+            document.getElementById('aiChatContainer').style.display = 'block';
+            document.getElementById('chatInput').focus();
+        }
+
+        // 显示作业辅导表单
+        function showAssignmentHelp() {
+            closeForms();
+            document.getElementById('assignmentForm').style.display = 'block';
+        }
+
+        // 显示学习计划表单
+        function showStudyPlan() {
+            closeForms();
+            document.getElementById('studyPlanForm').style.display = 'block';
+        }
+
+        // 显示知识总结表单
+        function showKnowledgeSummary() {
+            closeForms();
+            document.getElementById('summaryForm').style.display = 'block';
+        }
+
+        // 显示学习建议
+        function showLearningAdvice() {
+            alert('🚧 学习建议功能正在完善中，敬请期待！');
+        }
+
+        // 显示错题分析
+        function showErrorAnalysis() {
+            alert('🚧 错题分析功能正在完善中，敬请期待！');
+        }
+
+        // 关闭所有表单
+        function closeForms() {
+            document.getElementById('aiChatContainer').style.display = 'none';
+            document.getElementById('assignmentForm').style.display = 'none';
+            document.getElementById('studyPlanForm').style.display = 'none';
+            document.getElementById('summaryForm').style.display = 'none';
+        }
+
+        // 处理聊天输入回车键
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // 发送聊天消息
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // 显示用户消息
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            // 显示AI思考中
+            const thinkingMsg = addChatMessage('🤔 AI正在思考中...', 'ai');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `message=${encodeURIComponent(message)}`
+                });
+
+                const result = await response.json();
+                
+                // 移除思考消息
+                thinkingMsg.remove();
+
+                if (result.success) {
+                    addChatMessage(result.response, 'ai');
+                } else {
+                    addChatMessage('❌ ' + result.message, 'ai');
+                }
+            } catch (error) {
+                thinkingMsg.remove();
+                addChatMessage('❌ 网络连接异常，请稍后重试', 'ai');
+                console.error('聊天请求失败:', error);
+            }
+        }
+
+        // 添加聊天消息
+        function addChatMessage(message, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+            messageDiv.textContent = message;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            return messageDiv;
+        }
+
+        // 获取作业辅导
+        async function getAssignmentHelp() {
+            const assignment = document.getElementById('assignmentContent').value.trim();
+            const question = document.getElementById('studentQuestion').value.trim();
+
+            if (!assignment || !question) {
+                alert('请填写完整的作业内容和问题');
+                return;
+            }
+
+            showLoading('assignment');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/student/assignment-help`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `assignment=${encodeURIComponent(assignment)}&studentQuestion=${encodeURIComponent(question)}`
+                });
+
+                const result = await response.json();
+                hideLoading('assignment');
+
+                if (result.success) {
+                    showResult('assignment', `
+                        <h3>📚 学习指导</h3>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #3498db;">
+                            ${result.hint.replace(/\n/g, '<br>')}
+                        </div>
+                        <p><strong>💡 学习方法：</strong> ${result.approach}</p>
+                        <p><strong>⚠️ 提醒：</strong> ${result.warningNote}</p>
+                        <p style="color: #27ae60; font-style: italic;">${result.encouragement || '加油！相信你能独立解决这个问题！'}</p>
+                    `);
+                } else {
+                    showResult('assignment', `<p style="color: #e74c3c;">❌ ${result.message}</p>`);
+                }
+            } catch (error) {
+                hideLoading('assignment');
+                showResult('assignment', `<p style="color: #e74c3c;">❌ 网络连接异常：${error.message}</p>`);
+            }
+        }
+
+        // 生成学习计划
+        async function generateStudyPlan() {
+            const level = document.getElementById('studentLevel').value;
+            const goals = document.getElementById('learningGoals').value.trim();
+            const time = document.getElementById('availableTime').value.trim();
+
+            if (!goals || !time) {
+                alert('请填写学习目标和可用时间');
+                return;
+            }
+
+            showLoading('plan');
+
+            try {
+                const courseProgress = {
+                    level: level,
+                    goals: goals,
+                    availableTime: time
+                };
+
+                const response = await fetch(`${API_BASE_URL}/student/study-plan?studentId=1`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(courseProgress)
+                });
+
+                const result = await response.json();
+                hideLoading('plan');
+
+                if (result.success) {
+                    showResult('plan', `
+                        <h3>📅 ${result.planTitle}</h3>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #27ae60;">
+                            ${result.plan.replace(/\n/g, '<br>')}
+                        </div>
+                        <p><strong>📊 时间安排：</strong> ${result.timeline}</p>
+                        <p><strong>🎯 优先级：</strong> ${result.priority}</p>
+                    `);
+                } else {
+                    showResult('plan', `<p style="color: #e74c3c;">❌ ${result.message}</p>`);
+                }
+            } catch (error) {
+                hideLoading('plan');
+                showResult('plan', `<p style="color: #e74c3c;">❌ 网络连接异常：${error.message}</p>`);
+            }
+        }
+
+        // 生成知识总结
+        async function generateSummary() {
+            const title = document.getElementById('chapterTitle').value.trim();
+            const content = document.getElementById('courseContent').value.trim();
+
+            if (!title || !content) {
+                alert('请填写章节标题和课程内容');
+                return;
+            }
+
+            showLoading('summary');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/student/knowledge-summary`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `chapterTitle=${encodeURIComponent(title)}&courseContent=${encodeURIComponent(content)}`
+                });
+
+                const result = await response.json();
+                hideLoading('summary');
+
+                if (result.success) {
+                    showResult('summary', `
+                        <h3>📝 《${result.chapterTitle}》知识总结</h3>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #9b59b6;">
+                            ${result.summary.replace(/\n/g, '<br>')}
+                        </div>
+                        <p><strong>💎 核心概念：</strong> ${result.keyConcepts.join(', ')}</p>
+                        <p><strong>📌 重要知识点：</strong> ${result.importantPoints.join(', ')}</p>
+                        <p><strong>📊 难度评估：</strong> ${result.difficulty}</p>
+                    `);
+                } else {
+                    showResult('summary', `<p style="color: #e74c3c;">❌ ${result.message}</p>`);
+                }
+            } catch (error) {
+                hideLoading('summary');
+                showResult('summary', `<p style="color: #e74c3c;">❌ 网络连接异常：${error.message}</p>`);
+            }
+        }
+
+        // 显示加载动画
+        function showLoading(type) {
+            document.getElementById(`${type}Loading`).style.display = 'block';
+            document.getElementById(`${type}BtnText`).style.display = 'none';
+        }
+
+        // 隐藏加载动画
+        function hideLoading(type) {
+            document.getElementById(`${type}Loading`).style.display = 'none';
+            document.getElementById(`${type}BtnText`).style.display = 'block';
+        }
+
+        // 显示结果
+        function showResult(type, content) {
+            const resultDiv = document.getElementById(`${type}Result`);
+            resultDiv.innerHTML = content;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
